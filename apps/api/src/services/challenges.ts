@@ -527,7 +527,10 @@ export const deleteChallenge = async (
 ): Promise<void> => {
   await db.transaction(async tx => {
     await lockChallenge(tx, id)
-    await tx.delete(solves).where(eq(solves.challengeid, id))
+    // Solves are intentionally kept (matches rCTF v1): they are ignored while
+    // the challenge is absent and count again if it is re-created with the same id.
+    // Original:
+    /* await tx.delete(solves).where(eq(solves.challengeid, id)) */
     await tx.delete(dynamicFlags).where(eq(dynamicFlags.challengeId, id))
     await tx.delete(challenges).where(eq(challenges.id, id))
   })

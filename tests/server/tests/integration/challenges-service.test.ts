@@ -240,7 +240,7 @@ describe('challenges service', () => {
   })
 
   describe('deleteChallenge via admin route', () => {
-    test('deletes a challenge and its solves', async () => {
+    test('deletes a challenge but keeps its solves', async () => {
       const adminPerms = Permissions.challsRead | Permissions.challsWrite
       const { user, cleanup } = await generateRealTestUser(adminPerms)
       createdUserCleanups.push(cleanup)
@@ -271,6 +271,12 @@ describe('challenges service', () => {
         .where(eq(challenges.id, challenge.id))
         .limit(1)
       expect(remainingChallenge.length).toBe(0)
+
+      const remainingSolves = await db
+        .select()
+        .from(solves)
+        .where(eq(solves.challengeid, challenge.id))
+      expect(remainingSolves.length).toBe(1)
     })
   })
 
