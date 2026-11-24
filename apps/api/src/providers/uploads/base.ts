@@ -45,6 +45,19 @@ export abstract class UploadProvider extends BaseProvider {
     return this.getFileInfo(this.getAttachmentKey(sha256, name))
   }
 
+  // size of a file hosted by this provider, or null if it isn't one of ours
+  async getFileSizeByUrl(url: string): Promise<number | null> {
+    const key = this.extractKeyFromUrl(url)
+    if (!key) {
+      return null
+    }
+
+    // extractKeyFromUrl matches loosely on some providers, so make sure the key
+    // really maps back to this url instead of one on a different host
+    const info = await this.getFileInfo(key)
+    return info.url === url ? info.size : null
+  }
+
   async uploadAvatar(
     data: Buffer,
     teamId: string,
