@@ -5,7 +5,7 @@ metadata:
     app.kubernetes.io/managed-by: kustomize
     app.kubernetes.io/name: rctf-operator
     control-plane: controller-manager
-  name: rctf-operator-system
+  name: rctf-instancer-system
 ---
 apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
@@ -3977,8 +3977,8 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: kustomize
     app.kubernetes.io/name: rctf-operator
-  name: rctf-operator-controller-manager
-  namespace: rctf-operator-system
+  name: rctf-instancer-controller-manager
+  namespace: rctf-instancer-system
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
@@ -3986,8 +3986,8 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: kustomize
     app.kubernetes.io/name: rctf-operator
-  name: rctf-operator-leader-election-role
-  namespace: rctf-operator-system
+  name: rctf-instancer-leader-election-role
+  namespace: rctf-instancer-system
 rules:
 - apiGroups:
   - ""
@@ -4027,7 +4027,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: kustomize
     app.kubernetes.io/name: rctf-operator
-  name: rctf-operator-challengeinstance-admin-role
+  name: rctf-instancer-challengeinstance-admin-role
 rules:
 - apiGroups:
   - rctf.osec.io
@@ -4048,7 +4048,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: kustomize
     app.kubernetes.io/name: rctf-operator
-  name: rctf-operator-challengeinstance-editor-role
+  name: rctf-instancer-challengeinstance-editor-role
 rules:
 - apiGroups:
   - rctf.osec.io
@@ -4075,7 +4075,7 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: kustomize
     app.kubernetes.io/name: rctf-operator
-  name: rctf-operator-challengeinstance-viewer-role
+  name: rctf-instancer-challengeinstance-viewer-role
 rules:
 - apiGroups:
   - rctf.osec.io
@@ -4095,7 +4095,7 @@ rules:
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
 metadata:
-  name: rctf-operator-manager-role
+  name: rctf-instancer-manager-role
 rules:
 - apiGroups:
   - ""
@@ -4178,7 +4178,7 @@ rules:
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
 metadata:
-  name: rctf-operator-metrics-auth-role
+  name: rctf-instancer-metrics-auth-role
 rules:
 - apiGroups:
   - authentication.k8s.io
@@ -4196,7 +4196,7 @@ rules:
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
 metadata:
-  name: rctf-operator-metrics-reader
+  name: rctf-instancer-metrics-reader
 rules:
 - nonResourceURLs:
   - /metrics
@@ -4209,16 +4209,16 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: kustomize
     app.kubernetes.io/name: rctf-operator
-  name: rctf-operator-leader-election-rolebinding
-  namespace: rctf-operator-system
+  name: rctf-instancer-leader-election-rolebinding
+  namespace: rctf-instancer-system
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: Role
-  name: rctf-operator-leader-election-role
+  name: rctf-instancer-leader-election-role
 subjects:
 - kind: ServiceAccount
-  name: rctf-operator-controller-manager
-  namespace: rctf-operator-system
+  name: rctf-instancer-controller-manager
+  namespace: rctf-instancer-system
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRoleBinding
@@ -4226,28 +4226,28 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: kustomize
     app.kubernetes.io/name: rctf-operator
-  name: rctf-operator-manager-rolebinding
+  name: rctf-instancer-manager-rolebinding
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: ClusterRole
-  name: rctf-operator-manager-role
+  name: rctf-instancer-manager-role
 subjects:
 - kind: ServiceAccount
-  name: rctf-operator-controller-manager
-  namespace: rctf-operator-system
+  name: rctf-instancer-controller-manager
+  namespace: rctf-instancer-system
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRoleBinding
 metadata:
-  name: rctf-operator-metrics-auth-rolebinding
+  name: rctf-instancer-metrics-auth-rolebinding
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: ClusterRole
-  name: rctf-operator-metrics-auth-role
+  name: rctf-instancer-metrics-auth-role
 subjects:
 - kind: ServiceAccount
-  name: rctf-operator-controller-manager
-  namespace: rctf-operator-system
+  name: rctf-instancer-controller-manager
+  namespace: rctf-instancer-system
 ---
 apiVersion: v1
 kind: Service
@@ -4256,8 +4256,8 @@ metadata:
     app.kubernetes.io/managed-by: kustomize
     app.kubernetes.io/name: rctf-operator
     control-plane: controller-manager
-  name: rctf-operator-controller-manager-metrics-service
-  namespace: rctf-operator-system
+  name: rctf-instancer-controller-manager-metrics-service
+  namespace: rctf-instancer-system
 spec:
   ports:
   - name: https
@@ -4275,8 +4275,8 @@ metadata:
     app.kubernetes.io/managed-by: kustomize
     app.kubernetes.io/name: rctf-operator
     control-plane: controller-manager
-  name: rctf-operator-controller-manager
-  namespace: rctf-operator-system
+  name: rctf-instancer-controller-manager
+  namespace: rctf-instancer-system
 spec:
   replicas: 1
   selector:
@@ -4293,13 +4293,13 @@ spec:
     spec:
       containers:
       - args:
-        - --instancer-host=INSTANCER_HOST
+        - --instancer-host=instancer.acmcyber.com
         - --metrics-bind-address=:8443
         - --leader-elect
         - --health-probe-bind-address=:8081
         command:
         - /manager
-        image: ghcr.io/otter-sec/rctf/k8s-operator:latest
+        image: docker.acmcyber.com/rctf-k8s-operator:latest
         livenessProbe:
           httpGet:
             path: /healthz
@@ -4332,6 +4332,6 @@ spec:
         runAsNonRoot: true
         seccompProfile:
           type: RuntimeDefault
-      serviceAccountName: rctf-operator-controller-manager
+      serviceAccountName: rctf-instancer-controller-manager
       terminationGracePeriodSeconds: 10
       volumes: []
